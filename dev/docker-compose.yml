@@ -23,7 +23,7 @@ services:
       # WeCom 授权回调域不带端口，必须用 :80（或 :443）
       - "80:8080"
     volumes:
-      - ../target/keycloak-services-social-wecom-0.1.0-SNAPSHOT.jar:/opt/keycloak/providers/keycloak-services-social-wecom.jar:ro
+      - ../target/keycloak-services-social-wecom-0.1.0.jar:/opt/keycloak/providers/keycloak-services-social-wecom.jar:ro
     healthcheck:
       test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080"]
       interval: 5s

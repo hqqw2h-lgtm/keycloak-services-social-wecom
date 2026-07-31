@@ -40,6 +40,16 @@ $KEYCLOAK_HOME/bin/kc.sh build
 $KEYCLOAK_HOME/bin/kc.sh start
 ```
 
+Maven Central（坐标 `io.github.hqqw2h-lgtm:keycloak-services-social-wecom`）：
+
+```xml
+<dependency>
+  <groupId>io.github.hqqw2h-lgtm</groupId>
+  <artifactId>keycloak-services-social-wecom</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
+
 管理控制台 → **Identity providers** → 添加 **企业微信**，填写：
 
 | 配置项 | 含义 |
@@ -262,7 +272,7 @@ src/test/java/org/keycloak/social/wecom/
 
 | 版本 | 说明 |
 |------|------|
-| `0.1.x` | Keycloak **26.7.0**；登录 + 当前用户 profile |
+| `0.1.0` | Keycloak **26.7.0**；登录 + 当前用户 profile；Maven Central `io.github.hqqw2h-lgtm` |
 
 ```bash
 mvn versions:set -DnewVersion=0.1.1
