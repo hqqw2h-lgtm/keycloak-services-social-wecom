@@ -8,3 +8,5 @@ pom.xml.versionsBackup
 .DS_Store
 *.class
 .vscode/
+dev/.env
+dev/certs/

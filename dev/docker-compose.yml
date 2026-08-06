@@ -1,0 +1,32 @@
+# Local Keycloak + WeCom IdP smoke (do not commit secrets)
+# Pick your own dev hostname and map it to 127.0.0.1 in /etc/hosts.
+# Override with: KC_DEV_HOSTNAME=sso-dev.mycorp.com docker compose -f dev/docker-compose.yml up -d
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.0
+    container_name: wecom-keycloak-local
+    command:
+      - start-dev
+      - --http-port=8080
+      - --hostname=${KC_DEV_HOSTNAME:-sso-dev.example.com}
+      - --hostname-strict=false
+      - --http-enabled=true
+      - --proxy-headers=xforwarded
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      # Accept the dev Host header mapped in local /etc/hosts
+      KC_HOSTNAME: ${KC_DEV_HOSTNAME:-sso-dev.example.com}
+      KC_HOSTNAME_STRICT: "false"
+      KC_HTTP_ENABLED: "true"
+    ports:
+      # WeCom 授权回调域不带端口，必须用 :80（或 :443）
+      - "80:8080"
+    volumes:
+      - ../target/keycloak-services-social-wecom-0.1.0.jar:/opt/keycloak/providers/keycloak-services-social-wecom.jar:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 40s
